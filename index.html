@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>360度回饋詳細結果查詢</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>360度回饋詳細結果查詢</h1>
+            <p>請輸入您的 <strong>姓名</strong> 以查看完整評估報告</p>
+        </header>
+
+        <div class="search-box">
+            <input type="text" id="idInput" placeholder="請輸入姓名 (例如: 李信義)" onkeyup="handleEnter(event)">
+            <button onclick="searchResult()">查詢</button>
+        </div>
+
+        <div id="resultArea" class="result-area" style="display: none;">
+            <h2 id="personName"></h2>
+            
+            <div class="table-responsive">
+                <table id="scoreTable">
+                    <thead>
+                        <tr>
+                            <th style="width: 60%;">評估項目</th>
+                            <th class="highlight" style="width: 12%;">自評</th>
+                            <th style="width: 12%;">他評</th>
+                            <th style="width: 16%;">標籤</th>
+                        </tr>
+                    </thead>
+                    <tbody id="tableBody">
+                        </tbody>
+                </table>
+            </div>
+            
+            <div class="footer-note">
+                <p>* 數值說明：大標題為該類別平均分，子項目為單題得分。</p>
+		<p>* 標籤顯示該項目的特徵分析 (如: 驚喜, 強項)。</p>
+		<p>* 標籤欄位【驚喜】代表:自評分數小於他評分數</p>
+		<p>* 標籤欄位【盲點】代表:自評分數大於他評分數</p>
+		<p>* 標籤欄位【強項】代表:自評分數和他評分數皆高於3分</p>
+		<p>* 標籤欄位【弱項】代表:自評分數和他評分數皆低於3分</p>
+                <p>* 若欄位顯示 "-" 表示數據不足或無資料。</p>
+            </div>
+        </div>
+
+        <div id="notFound" class="not-found" style="display: none;">
+            查無此身分證字號，請確認輸入正確。
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
